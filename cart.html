@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - OneShop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="media/favicon_logo.png" type="image/x-icon">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex: 1;
+      width: 100%;
+    }
+    .cart-header {
+      font-size: 40px;
+      margin-bottom: 30px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #ffb3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    
+    .cart-layout {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .cart-items-wrapper {
+        flex: 2;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cart-item {
+        display: flex;
+        background: rgba(20, 15, 30, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 20px;
+        align-items: center;
+        gap: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+    }
+    
+    .cart-item:hover {
+        border-color: rgba(255, 0, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .cart-item img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        background: white;
+        padding: 5px;
+        border-radius: 12px;
+    }
+
+    .cart-item-details {
+        flex: 1;
+    }
+
+    .cart-item-details h3 {
+        font-size: 18px;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .cart-item-details .price {
+        font-size: 18px;
+        margin-top: 0;
+    }
+
+    .remove-btn {
+        background: rgba(255, 50, 50, 0.1);
+        border: 1px solid rgba(255, 50, 50, 0.3);
+        color: #ff6b6b;
+        padding: 8px 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .remove-btn:hover {
+        background: rgba(255, 50, 50, 0.2);
+        box-shadow: 0 0 15px rgba(255, 50, 50, 0.4);
+    }
+
+    .cart-summary {
+        flex: 1;
+        min-width: 300px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 30px;
+        height: min-content;
+        position: sticky;
+        top: 110px;
+    }
+
+    .cart-summary h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: #fff;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 16px;
+        color: #cbd5e1;
+    }
+
+    .summary-row.total {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #a020f0, #ff00ff);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+        box-shadow: 0 10px 25px rgba(255, 0, 255, 0.4);
+        transform: translateY(-2px);
+    }
+
+    .empty-cart-msg {
+        text-align: center;
+        padding: 50px;
+        font-size: 20px;
+        color: #94a3b8;
+    }
+
+    .empty-cart-msg a {
+        color: #ffb3ff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><a href="index.html"><img src="media/Logo.png" alt="oneshop"></a></div>
+    <div></div> <!-- Spacer -->
+    <div class="account"><a href="javascript:void(0)" onclick="openLogin()">Login &#9662</a></div>
+  </header>
+
+  <div class="cart-container">
+    <h1 class="cart-header">Your Shopping Cart</h1>
+    
+    <div class="cart-layout" id="cartLayout" style="display: none;">
+        <div class="cart-items-wrapper" id="cartItemsList">
+            <!-- Items inject here -->
+        </div>
+
+        <div class="cart-summary" id="cartSummary">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal (<span id="itemCount">0</span> items)</span>
+                <span id="subTotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span style="color: #4ade80;">Free</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span class="price" id="grandTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Checkout feature coming soon!')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="loadingMsg" class="empty-cart-msg">
+        <p>Loading your cart...</p>
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+  <script type="module">
+    import { collection, query, where, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+
+    // Wait until db and auth are attached to window by script.js
+    const initCart = setInterval(() => {
+        if(window.db && window.auth) {
+            clearInterval(initCart);
+            loadCart();
+        }
+    }, 100);
+
+    function loadCart() {
+        onAuthStateChanged(window.auth, (user) => {
+            if (!user) {
+                document.getElementById('loadingMsg').innerHTML = `
+                    You are not logged in. <br><br>
+                    <a href="javascript:void(0)" onclick="window.openLogin()">Login</a> to view and save your cart.
+                `;
+                document.getElementById('cartLayout').style.display = 'none';
+                return;
+            }
+
+            // Real-time listener for this user's cart
+            const q = query(collection(window.db, "carts"), where("userId", "==", user.uid));
+            onSnapshot(q, (snapshot) => {
+                const list = document.getElementById('cartItemsList');
+                list.innerHTML = "";
+                let totalPrice = 0;
+                let itemCount = 0;
+
+                if (snapshot.empty) {
+                    document.getElementById('loadingMsg').innerHTML = `
+                        Your cart is empty. <br><br>
+                        <a href="index.html">Discover products</a>
+                    `;
+                    document.getElementById('loadingMsg').style.display = 'block';
+                    document.getElementById('cartLayout').style.display = 'none';
+                    return;
+                }
+
+                document.getElementById('loadingMsg').style.display = 'none';
+                document.getElementById('cartLayout').style.display = 'flex';
+
+                snapshot.forEach((docSnap) => {
+                    const item = docSnap.data();
+                    const docId = docSnap.id;
+                    totalPrice += item.price;
+                    itemCount++;
+
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h3>${item.name}</h3>
+                            <div class="price">₹${item.price.toLocaleString('en-IN')}</div>
+                        </div>
+                        <button class="remove-btn" data-id="${docId}">Remove</button>
+                    `;
+                    list.appendChild(div);
+                });
+
+                document.getElementById('itemCount').innerText = itemCount;
+                document.getElementById('subTotal').innerText = "₹" + totalPrice.toLocaleString('en-IN');
+                document.getElementById('grandTotal').innerText = "₹" + totalPrice.toLocaleString('en-IN');
+
+                // Attach remove buttons
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        btn.innerHTML = "Removing...";
+                        const id = e.target.getAttribute('data-id');
+                        try {
+                            await deleteDoc(doc(window.db, "carts", id));
+                        } catch(err) {
+                            console.error(err);
+                            alert("Failed to remove item.");
+                        }
+                    });
+                });
+            });
+        });
+    }
+  </script>
+
+<!-- Login Modal -->
+<div id="loginModal" class="login-modal" style="display: none;">
+  <div class="login-box">
+    <span class="close-btn" onclick="closeLogin()">&times;</span>
+    <h2 id="authTitle">Welcome Back!</h2>
+    <form id="authForm">
+      <label for="username">Email</label>
+      <input type="email" id="username" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required minlength="6">
+
+      <button type="submit" id="authSubmitBtn" class="login-btn">Login</button>
+    </form>
+    <p class="signup-text" id="isSignupToggle">Don't have an account? <a href="#" onclick="toggleAuthMode(); return false;">Sign up</a></p>
+  </div>
+</div>
+
+</body>
+</html>
