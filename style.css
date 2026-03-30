@@ -161,23 +161,26 @@ header {
 .mobile-menu-close { align-self: flex-end; font-size: 24px; cursor: pointer; color: var(--text-sub); }
 
 /* Product Grid (Mobile 2-cols) */
-.container-ship { padding: 24px var(--safe-padding); max-width: 1400px; margin: 0 auto; }
+.container-ship { 
+  padding: 10px; width: 100%; max-width: 100%; overflow-x: hidden; margin: 0 auto; box-sizing: border-box;
+}
 .brand-name {
   font-size: 22px; font-weight: 700; margin-bottom: 16px; color: var(--text-main);
   text-transform: capitalize; letter-spacing: -0.5px;
 }
 
 .product-container {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%;
 }
 
-.card-link { text-decoration: none; color: inherit; display: block; height: 100%; width: 100%; }
-.product-box { display: flex; height: 100%; width: 100%; }
+.card-link { text-decoration: none; color: inherit; display: block; height: 100%; width: 100%; min-width: 0; }
+.product-box { display: flex; height: 100%; width: 100%; min-width: 0; }
 
 /* Product Card */
 .product-card {
-  display: flex; flex-direction: column; height: 100%; width: 100%;
-  background: var(--card-bg); border-radius: var(--radius-lg);
+  display: flex; flex-direction: column; height: 100%; 
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  background: var(--card-bg); border-radius: 16px; padding: 10px;
   box-shadow: var(--shadow-subtle); overflow: hidden; text-decoration: none; color: inherit;
   border: 1px solid var(--border); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -185,11 +188,11 @@ header {
 .product-card.highlight { box-shadow: 0 0 0 2px var(--accent); }
 
 .image-placeholder {
-  width: 100%; padding: 12px; background: #fff;
+  width: 100%; padding: 10px; background: #fff;
   display: flex; justify-content: center; align-items: center;
   border-bottom: 1px solid rgba(0,0,0,0.02); overflow: hidden;
 }
-.image-placeholder img { width: 100%; height: auto; object-fit: cover; }
+.image-placeholder img { width: 100%; height: auto; object-fit: contain; display: block; }
 
 .product-info {
   display: flex; flex-direction: column; flex-grow: 1;
