@@ -149,7 +149,8 @@ document.querySelectorAll('.product-info').forEach(info => {
                     timestamp: new Date()
                 });
                 btn.innerHTML = "Added! ✔";
-                btn.style.background = "linear-gradient(135deg, #10b981, #059669)";
+                btn.style.background = "var(--accent-hover)";
+                btn.style.color = "#fff";
                 setTimeout(() => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
@@ -317,3 +318,40 @@ document.querySelectorAll('.product-card').forEach(card => {
         card.style.setProperty('--mouse-y', `${y}px`);
     });
 });
+
+// ====== MOBILE MENU LOGIC ======
+const hamburger = document.getElementById('hamburgerMenu');
+const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+if(hamburger && mobileMenuOverlay) {
+    hamburger.addEventListener('click', () => {
+        mobileMenuOverlay.classList.add('active');
+        // Move currency selector to mobile menu if on mobile
+        const currencySelector = document.querySelector('.currency-selector');
+        const mobileContainer = document.getElementById('mobileCurrencyContainer');
+        if (window.innerWidth < 768 && currencySelector && mobileContainer) {
+            currencySelector.style.display = 'block';
+            currencySelector.style.marginBottom = '16px';
+            mobileContainer.appendChild(currencySelector);
+        }
+    });
+
+    mobileMenuClose.addEventListener('click', closeMobileMenu);
+    mobileMenuOverlay.addEventListener('click', (e) => {
+        if(e.target === mobileMenuOverlay) closeMobileMenu();
+    });
+}
+window.closeMobileMenu = function() {
+    if(mobileMenuOverlay) {
+        mobileMenuOverlay.classList.remove('active');
+        // Return currency selector to header
+        const currencySelector = document.querySelector('.currency-selector');
+        const header = document.querySelector('header');
+        if(currencySelector && header) {
+            currencySelector.style.display = window.innerWidth >= 768 ? 'block' : 'none';
+            currencySelector.style.marginBottom = '0';
+            header.insertBefore(currencySelector, document.querySelector('.searchbar'));
+        }
+    }
+};

@@ -28,25 +28,49 @@
 </div>
 
     <header>
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <span></span><span></span><span></span>
+        </div>
         <div class="logo"><a href="index.html"><img src="media/Logo.png" alt="oneshop"></a></div>
         
-      <!-- 💱 CURRENCY CONVERTER API -->
-      <div class="currency-selector">
-          <select id="currencyDropdown">
-              <option value="INR">₹ INR</option>
-              <option value="USD">$ USD</option>
-              <option value="EUR">€ EUR</option>
-              <option value="GBP">£ GBP</option>
-          </select>
-      </div>
+        <div class="currency-selector">
+            <select id="currencyDropdown">
+                <option value="INR">₹ INR</option>
+                <option value="USD">$ USD</option>
+                <option value="EUR">€ EUR</option>
+                <option value="GBP">£ GBP</option>
+            </select>
+        </div>
 
-        <div class="searchbar"><input type="search" placeholder="search..." ></div>
-        <!-- 🔍 Search Results Popup -->
-<div id="searchResults" class="search-popup"></div>
+        <div class="searchbar">
+            <input type="search" placeholder="Search products..." >
+            <div id="searchResults" class="search-popup"></div>
+        </div>
 
-        <div class="account"><a href="javascript:void(0)" onclick="openLogin()">Login &#9662</a></div>
-        <div class="cart"><a href="cart.html"><img src="media/trolley.png" alt="cart"></a></div>
+        <div class="header-actions">
+            <div class="account"><a href="javascript:void(0)" onclick="openLogin()">Login</a></div>
+            <div class="cart"><a href="cart.html"><img src="media/trolley.png" alt="cart"></a></div>
+        </div>
     </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <span class="mobile-menu-close" id="mobileMenuClose">&times;</span>
+            <div id="mobileCurrencyContainer"></div>
+            <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">Categories</h2>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <a href="#iphone-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">iPhone</a>
+                <a href="#samsung-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Samsung</a>
+                <a href="#G-pixel-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Google Pixel</a>
+                <a href="#vivo-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Vivo</a>
+                <a href="#oppo-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Oppo</a>
+                <a href="#xiaomi-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Xiaomi</a>
+                <a href="#motorola-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Motorola</a>
+                <a href="#realme-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Realme</a>
+                <a href="#poco-section" onclick="closeMobileMenu()" style="color: var(--text-main); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--border);">Poco</a>
+            </div>
+        </div>
+    </div>
 
         <nav class="navigation-bar">
             <div class="nav-btn"><a href="#iphone-section">iphone</a></div>
