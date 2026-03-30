@@ -22,6 +22,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
@@ -143,42 +147,13 @@ header {
 
 /* Hero Section */
 .special-words {
-  padding: 60px var(--safe-padding);
+  padding: 80px var(--safe-padding);
   text-align: center;
-  background: linear-gradient(-45deg, #6a11cb, #8e2de2, #a18cd1, #6a11cb);
-  background-size: 400% 400%;
-  animation: heroGradient 10s ease infinite;
-  border-bottom-left-radius: 32px;
-  border-bottom-right-radius: 32px;
-  position: relative;
-  overflow: hidden;
-}
-.special-words::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 60%);
-  z-index: 1;
-  pointer-events: none;
-  animation: slowPulse 8s ease-in-out infinite alternate;
+  background: transparent;
 }
 .special-words h1 {
-  font-size: 30px; font-weight: 800; line-height: 1.25;
-  letter-spacing: -0.01em; color: #ffffff; margin-bottom: 16px;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  position: relative; z-index: 2;
-}
-@keyframes heroGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes slowPulse {
-  0% { transform: scale(0.8) translate(5%, 5%); opacity: 0.3; }
-  100% { transform: scale(1.1) translate(-5%, -5%); opacity: 0.8; }
+  font-size: 28px; font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--text-main); margin-bottom: 16px;
 }
 
 /* Mobile Menu Overlay */
@@ -252,11 +227,12 @@ header {
 
 .add-to-cart-btn {
   width: 100%; padding: 10px; font-size: 13px; font-weight: 600;
-  background: var(--text-main); color: #fff; border: none; border-radius: 999px;
-  cursor: pointer; margin-top: auto; transition: background 0.2s;
+  background: #333333; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 999px;
+  cursor: pointer; margin-top: auto; transition: background 0.2s, transform 0.2s;
   min-height: 44px; /* Touch target */
 }
-.add-to-cart-btn:active { background: #000; transform: scale(0.96); }
+.add-to-cart-btn:hover { background: #444444; }
+.add-to-cart-btn:active { background: #111111; transform: scale(0.96); }
 
 /* Footer */
 .footer {
