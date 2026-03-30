@@ -713,6 +713,8 @@ header {
     flex-direction: column;
     padding-bottom: 12px;
     border-radius: 12px;
+    display: flex;
+    height: 100%;
   }
   
   .image-placeholder {
@@ -731,18 +733,19 @@ header {
     padding: 10px 10px 0 10px;
     align-items: flex-start;
     text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
   }
 
   .product-info h3 {
     font-size: 13px;
     line-height: 1.4;
-    height: 36px;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
+    height: auto;
+    min-height: 50px;
+    display: block;
     margin-bottom: 4px;
+    overflow: visible;
   }
 
   .product-info p {
