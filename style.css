@@ -15,25 +15,26 @@ body {
 
 /* ---------- HEADER ---------- */
 header {
-    display: grid;
-    grid-template-columns: 1fr 2fr auto auto;
+    display: flex;
     align-items: center;
-    height: 90px;
+    justify-content: space-between;
+    height: 85px;
+    padding: 0 30px;
     width: 100%;
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
     position: sticky;
     top: 0;
-    background-color: rgba(10, 5, 20, 0.7);
+    background-color: rgba(10, 5, 20, 0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     z-index: 9999;
+    gap: 15px;
 }
 
 .logo img {
-    height: 60px;
+    height: 45px;
     width: auto;
-    margin-left: 50px;
     border-radius: 8px;
     transition: transform 0.3s ease;
 }
@@ -44,17 +45,18 @@ header {
 
 /* ---------- SEARCH BAR ---------- */
 .searchbar {
+    flex: 1;
     display: flex;
-    justify-content: flex-end;
-    padding-right: 40px;
+    justify-content: center;
 }
 
 .searchbar input {
-    height: 48px;
-    width: 300px;
+    height: 46px;
+    width: 100%;
+    max-width: 350px;
     border-radius: 24px;
     padding-left: 20px;
-    font-size: 16px;
+    font-size: 15px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: white;
@@ -68,7 +70,7 @@ header {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(255, 0, 255, 0.5);
     box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
-    width: 350px;
+    max-width: 400px;
 }
 
 .searchbar input::placeholder {
@@ -128,15 +130,16 @@ header {
 
 /* 🌈 LOGIN BUTTON STYLE */
 .account {
-  padding-right: 20px;
+  display: flex;
+  align-items: center;
 }
 
 .account a {
   text-decoration: none;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 12px 24px;
+  padding: 10px 20px;
   border-radius: 24px;
   background: linear-gradient(135deg, rgba(160, 32, 240, 0.8), rgba(255, 0, 255, 0.6));
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -157,10 +160,10 @@ header {
   transform: translateY(1px);
 }
 
-
 /* ---------- CART ---------- */
 .cart {
-  padding-right: 50px;
+  display: flex;
+  align-items: center;
 }
 
 .cart a {
@@ -170,8 +173,8 @@ header {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
+  width: 45px;
+  height: 45px;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -585,44 +588,129 @@ header {
 
 /* 🌐 Responsive Adjustments */
 @media (max-width: 1024px) {
-  header {
-    grid-template-columns: 1fr 1fr auto auto;
-  }
   .searchbar input {
-    width: 200px;
+    max-width: 250px;
   }
 }
 
 @media (max-width: 768px) {
   header {
-    grid-template-columns: 1fr auto auto;
-    padding: 0 20px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    height: auto;
+    min-height: 70px;
   }
-  .searchbar {
-    display: none; /* Hide search on mobile, or move to hamburger */
-  }
+  
   .logo img {
-    margin-left: 0;
+    height: 35px;
   }
-  .account, .cart {
-    padding: 0px;
-    margin-left: 10px;
+  
+  .account a {
+    padding: 8px 16px;
+    font-size: 13px;
   }
+  
+  .cart a {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .cart img {
+    height: 18px;
+  }
+  
+  /* Make search full width below on mobile */
+  .searchbar {
+    order: 10;
+    width: 100%;
+    margin-top: 15px;
+  }
+  
+  .searchbar input {
+    max-width: 100%;
+    height: 42px;
+  }
+
+  .searchbar input:focus {
+    max-width: 100%;
+  }
+
+  .currency-selector select {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
   .special-words h1 {
-    font-size: 32px;
+    font-size: 28px;
   }
+  
+  .special-words {
+    margin: 50px auto 30px auto;
+    min-height: 200px;
+  }
+
   .footer {
     padding: 40px 20px;
   }
+  
   .footer-content {
     flex-direction: column;
     text-align: center;
   }
+  
   .social-icons {
     justify-content: center;
   }
+  
+  .brand-name {
+    font-size: 26px;
+  }
+  
   .brand-name::after {
     display: none;
+  }
+
+  /* Make navigation horizontally scrollable on mobile */
+  .navigation-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 10px 15px;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .navigation-bar::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+  
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+  }
+  
+  .nav-btn a {
+    font-size: 13px;
+  }
+  
+  .product-container {
+    padding: 20px 15px;
+    gap: 20px;
+  }
+  
+  .product-card {
+    flex-direction: column;
+  }
+  
+  .image-placeholder {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .product-info {
+    width: 100%;
+    align-items: center;
+    text-align: center;
   }
 }
 
@@ -903,9 +991,9 @@ header {
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: bold;
   outline: none;
   cursor: pointer;
