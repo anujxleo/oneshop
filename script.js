@@ -227,7 +227,7 @@ function productTemplate(section, product) {
         <div class="product-actions">
           <a class="product-link" href="${product.href}" target="_blank" rel="noreferrer">View Deal</a>
           <button class="wishlist-btn ${saved ? "is-saved" : ""}" type="button" data-wishlist-toggle data-product-id="${productId}">♥</button>
-          <button class="add-to-cart-btn" type="button" data-add-to-cart data-product='${JSON.stringify({ ...product, id: productId, brand: section.brand }).replace(/'/g, "&#39;")}' >Add</button>
+          <button class="add-to-cart-btn" type="button" data-add-to-cart data-product='${JSON.stringify({ ...product, id: productId, brand: section.brand }).replace(/'/g, "&#39;")}' >Buy Now</button>
         </div>
       </div>
     </article>
