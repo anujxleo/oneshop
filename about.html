@@ -3,106 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <title>About OneShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="media/favicon_logo.png" type="image/x-icon">
+    <style>
+      .about-shell {
+        width: min(960px, calc(100% - 2 * var(--safe-padding)));
+        margin: 56px auto;
+      }
 
-<style>
+      .about-panel {
+        position: relative;
+        overflow: hidden;
+        padding: 34px;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(circle at top right, rgba(118, 194, 255, 0.14), transparent 24%),
+          radial-gradient(circle at left center, rgba(211, 165, 110, 0.14), transparent 20%),
+          linear-gradient(180deg, rgba(11, 24, 42, 0.95), rgba(8, 18, 32, 0.95));
+        box-shadow: var(--shadow-hover);
+      }
 
-    /* -----------------------
-   ABOUT SECTION STYLES
-   ----------------------- */
+      .about-panel::before {
+        content: "Why OneShop";
+        display: inline-flex;
+        margin-bottom: 18px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--accent-strong);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
 
-.about-section {
-  padding: 60px 20px;
-  background: linear-gradient(180deg, rgb(110, 2, 97) 0%, rgba(245,245,245,1) 100%);
-  color: #222;
-}
+      .about-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 6vw, 4.4rem);
+        line-height: 0.96;
+        letter-spacing: -0.08em;
+        margin-bottom: 14px;
+      }
 
-.about-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  text-align: left;
-  background: #ffd0f8;
-  padding: 28px;
-  border-radius: 10px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-  line-height: 1.65;
-}
+      .about-lead {
+        max-width: 60ch;
+        color: var(--text-sub);
+        font-size: 1.02rem;
+        margin-bottom: 26px;
+      }
 
-.about-title {
-  font-size: 28px;
-  margin: 0 0 10px 0;
-  font-weight: 700;
-  text-align: center;
-}
+      .about-grid {
+        display: grid;
+        gap: 16px;
+      }
 
-.about-lead {
-  text-align: center;
-  color: #555;
-  margin-bottom: 18px;
-  font-weight: 600;
-}
+      .about-card {
+        padding: 20px 22px;
+        border-radius: 22px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+      }
 
-.about-content p {
-  margin: 12px 0;
-  color: #333;
-  font-size: 15px;
-}
+      .about-card h2 {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
 
-.about-content p strong {
-  color: #111;
-}
+      .about-card p {
+        color: var(--text-sub);
+      }
 
-.about-thanks {
-  margin-top: 18px;
-  font-weight: 600;
-  text-align: center;
-  color: #0b72d9;
-}
+      .about-note {
+        margin-top: 24px;
+        padding: 18px 20px;
+        border-left: 3px solid var(--accent);
+        border-radius: 16px;
+        background: rgba(211, 165, 110, 0.08);
+        color: var(--text-main);
+      }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .about-inner {
-    padding: 20px;
-    border-radius: 8px;
-  }
-  .about-title {
-    font-size: 22px;
-  }
-  .about-content p {
-    font-size: 15px;
-  }
-}
+      .about-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
 
-</style>
+      .about-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+      }
 
+      .about-actions .primary {
+        background: linear-gradient(135deg, var(--accent-strong), #f6e8d8);
+        color: #08111f;
+      }
+
+      .about-actions .secondary {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+      }
+
+      @media (min-width: 768px) {
+        .about-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
 </head>
 <body>
-    <!-- ABOUT SECTION -->
-<section id="about" class="about-section">
-  <div class="about-inner">
-    <h2 class="about-title">About OneShop</h2>
-    <p class="about-lead">Welcome to OneShop!</p>
+    <header>
+        <div class="logo"><a href="index.html"><img src="media/Logo.png" alt="oneshop"></a></div>
+        <div></div>
+        <div class="header-actions">
+            <div class="account"><a href="index.html">Back Home</a></div>
+        </div>
+    </header>
 
-    <div class="about-content">
-      <p>
-        OneShop is an affiliate-based review and product recommendation platform created to help you make smart and confident shopping decisions.
-        We carefully research, analyze, and compare products before recommending them, ensuring that you always receive honest and reliable suggestions.
-      </p>
+    <main class="about-shell">
+      <section class="about-panel">
+        <h1 class="about-title">Built to make phone shopping feel calm, clear, and trustworthy.</h1>
+        <p class="about-lead">
+          OneShop is an affiliate-powered product discovery space focused on helping people compare devices faster,
+          avoid confusing listings, and buy with more confidence.
+        </p>
 
-      <p>
-        Hi, I’m the creator of OneShop. I started this platform to simplify online shopping and help people choose genuine, value-for-money products without confusion.
-        I believe in transparency and real user value — that’s why I only recommend products that I truly find useful and trustworthy.
-      </p>
+        <div class="about-grid">
+          <article class="about-card">
+            <h2>Curated picks</h2>
+            <p>We focus on standout phones across brands so the catalog feels useful, not endless.</p>
+          </article>
+          <article class="about-card">
+            <h2>Transparent intent</h2>
+            <p>Affiliate links help support the site, but the goal stays the same: useful recommendations with honest framing.</p>
+          </article>
+          <article class="about-card">
+            <h2>Simpler decisions</h2>
+            <p>Search, category jumping, live cart sync, and quick pricing help reduce friction when you're comparing options.</p>
+          </article>
+        </div>
 
-      <p>
-        <strong>All product links on this website are affiliate links.</strong> When you purchase through these links, we earn a small commission at no extra cost to you.
-        This support helps us keep the platform running and continue providing helpful content.
-      </p>
+        <p class="about-note">
+          Every purchase made through an affiliate link may earn a small commission for OneShop at no extra cost to you.
+          That support helps keep the experience improving.
+        </p>
 
-      <p class="about-thanks">Thank you for trusting OneShop and supporting our journey!</p>
-    </div>
-  </div>
-</section>
-
+        <div class="about-actions">
+          <a class="primary" href="index.html">Explore Products</a>
+          <a class="secondary" href="cart.html">View Cart</a>
+        </div>
+      </section>
+    </main>
 </body>
 </html>
