@@ -218,7 +218,8 @@ function productTemplate(section, product) {
       <div class="image-placeholder"><img src="${product.image}" alt="${product.alt || product.name}"></div>
       <div class="product-info">
         <div class="product-card-head">
-          <h3>${product.name}<span class="price" data-base-inr="${basePrice}">${product.price}</span></h3>
+          <h3 class="product-title">${product.name}</h3>
+          <span class="price" data-base-inr="${basePrice}">${product.price}</span>
         </div>
         <p>${product.variant}</p>
         <p>${product.specs.replace(/\n/g, "<br>")}</p>
