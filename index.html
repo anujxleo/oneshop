@@ -1,148 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OneShop</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="media/favicon_logo.png" type="image/x-icon">
-</head>
-<body data-page="home">
-<div id="locationBanner" class="location-banner" style="display:none;"></div>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="media/favicon_logo.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body data-page="home">
+    <div id="intro">
+      <div class="intro-content">
+        <img src="media/logo.png" class="intro-logo" alt="OneShop" />
+        <h1 class="intro-title">OneShop</h1>
+        <p class="intro-sub">Smart • Simple • Trusted Shopping</p>
+        <div class="character"></div>
+      </div>
+    </div>
 
-<div id="intro">
-  <div class="intro-content">
-    <img src="media/logo.png" class="intro-logo" alt="OneShop">
-    <h1 class="intro-title">OneShop</h1>
-    <p class="intro-sub">Smart • Simple • Trusted Shopping</p>
-    <div class="character"></div>
-  </div>
-</div>
-
-<header>
-    <div class="hamburger-menu" id="hamburgerMenu">
+    <header>
+      <div class="hamburger-menu" id="hamburgerMenu">
         <span></span><span></span><span></span>
-    </div>
-    <div class="logo"><a href="index.html"><img src="media/Logo.png" alt="oneshop"></a></div>
+      </div>
+      <div class="logo">
+        <a href="index.html"><img src="media/Logo.png" alt="oneshop" /></a>
+      </div>
 
-    <div class="currency-selector">
+      <div class="currency-selector">
         <select id="currencyDropdown">
-            <option value="INR">₹ INR</option>
-            <option value="USD">$ USD</option>
-            <option value="EUR">€ EUR</option>
-            <option value="GBP">£ GBP</option>
+          <option value="INR">₹ INR</option>
+          <option value="USD">$ USD</option>
+          <option value="EUR">€ EUR</option>
+          <option value="GBP">£ GBP</option>
         </select>
-    </div>
+      </div>
 
-    <div class="searchbar">
-        <input type="search" placeholder="Search flagship picks...">
+      <div class="searchbar">
+        <input type="search" placeholder="Search flagship picks..." />
         <div id="searchResults" class="search-popup"></div>
-    </div>
+      </div>
 
-    <div class="header-actions">
-        <button class="header-icon-btn" id="wishlistTrigger" type="button" aria-label="Open wishlist">
-            <span>Wishlist</span>
-            <strong id="wishlistCountBadge">0</strong>
+      <div class="header-actions">
+        <button
+          class="header-icon-btn"
+          id="wishlistTrigger"
+          type="button"
+          aria-label="Open wishlist"
+        >
+          <span>Wishlist</span>
+          <strong id="wishlistCountBadge">0</strong>
         </button>
-        <a class="header-icon-btn cart-link" href="cart.html" aria-label="View cart">
-            <span>Cart</span>
-            <strong id="cartCountBadge">0</strong>
+        <a
+          class="header-icon-btn cart-link"
+          href="cart.html"
+          aria-label="View cart"
+        >
+          <span>Cart</span>
+          <strong id="cartCountBadge">0</strong>
         </a>
-        <div class="account"><a href="javascript:void(0)" data-auth-link onclick="openLogin()">Login</a></div>
-    </div>
-</header>
+        <div class="account">
+          <a href="javascript:void(0)" data-auth-link onclick="openLogin()"
+            >Login</a
+          >
+        </div>
+      </div>
+    </header>
 
-<div class="mobile-menu-overlay" id="mobileMenuOverlay">
-    <div class="mobile-menu-content">
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+      <div class="mobile-menu-content">
         <span class="mobile-menu-close" id="mobileMenuClose">&times;</span>
         <div id="mobileCurrencyContainer"></div>
         <h2 class="mobile-menu-title">Categories</h2>
         <div id="mobileMenuLinks" class="mobile-menu-links"></div>
-    </div>
-</div>
-
-<nav class="navigation-bar" id="categoryNav"></nav>
-
-<section class="special-words hero-shell">
-  <div class="hero-copy">
-    <h1 id="line1">Discover your next dream phone with a storefront that feels flagship.</h1>
-    <h1 id="line2">Compare faster, save favorites, keep your cart synced, and jump straight to the phones worth your attention.</h1>
-  </div>
-</section>
-
-<section class="smart-panel">
-  <div>
-    <p class="smart-panel-label">OneShop Quick Access</p>
-    <h2>Save favorites, track cart size, and move through brands smoothly.</h2>
-  </div>
-  <div class="smart-panel-actions">
-    <button class="ghost-btn" type="button" id="wishlistQuickAction">Open Wishlist</button>
-    <a class="primary-btn" href="cart.html">Go To Cart</a>
-  </div>
-</section>
-
-<main id="catalogMount" class="catalog-shell"></main>
-
-<div id="wishlistPanel" class="side-panel-overlay">
-  <div class="side-panel">
-    <button type="button" class="side-panel-close" id="wishlistCloseBtn">&times;</button>
-    <p class="panel-eyebrow">Saved for later</p>
-    <h2>Your wishlist</h2>
-    <div id="wishlistItems" class="wishlist-items"></div>
-  </div>
-</div>
-
-<div id="loginModal" class="login-modal">
-  <div class="login-box">
-    <span class="close-btn" onclick="closeLogin()">&times;</span>
-    <h2 id="authTitle">Welcome Back!</h2>
-    <form id="authForm">
-      <label for="username">Email</label>
-      <input type="email" id="username" placeholder="Enter your email" required>
-
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter password" required minlength="6">
-
-      <button type="submit" id="authSubmitBtn" class="login-btn">Login</button>
-    </form>
-    <p class="signup-text" id="isSignupToggle">Don't have an account? <a href="#" onclick="toggleAuthMode(); return false;">Sign up</a></p>
-  </div>
-</div>
-
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-left">
-      <h2>OneShop</h2>
-      <p>Flagship-inspired shopping for people who want clearer choices and a smoother path to checkout.</p>
-    </div>
-
-    <div class="footer-links">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="#categoryNav">Categories</a></li>
-        <li><a href="cart.html">Cart</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-social">
-      <h3>Follow Us</h3>
-      <div class="social-icons">
-        <a href="https://www.facebook.com"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
-        <a href="https://x.com/"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
-        <a href="https://www.instagram.com/ykrkishan?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw=="><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
-        <a href="https://youtube.com/@ykrringtone5131?si=caqNPGbJFrwpX223"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
       </div>
     </div>
-  </div>
 
-  <div class="footer-bottom">
-    <p>© 2026 OneShop. All Rights Reserved.</p>
-    <p>• Trusted Products • Affiliate Supported • Premium Shopping Experience</p>
-  </div>
-</footer>
+    <nav class="navigation-bar" id="categoryNav"></nav>
 
-<script type="module" src="script.js"></script>
-</body>
+    <section class="special-words hero-shell">
+      <div class="hero-copy">
+        <h1 id="line1">
+          Discover your next dream phone with a storefront that feels flagship.
+        </h1>
+        <h1 id="line2">
+          Compare faster, save favorites, keep your cart synced, and jump
+          straight to the phones worth your attention.
+        </h1>
+      </div>
+    </section>
+
+    <section class="smart-panel">
+      <div>
+        <p class="smart-panel-label">OneShop Quick Access</p>
+        <h2>
+          Save favorites, track cart size, and move through brands smoothly.
+        </h2>
+      </div>
+      <div class="smart-panel-actions">
+        <button class="ghost-btn" type="button" id="wishlistQuickAction">
+          Open Wishlist
+        </button>
+        <a class="primary-btn" href="cart.html">Go To Cart</a>
+      </div>
+    </section>
+
+    <main id="catalogMount" class="catalog-shell"></main>
+
+    <div id="wishlistPanel" class="side-panel-overlay">
+      <div class="side-panel">
+        <button type="button" class="side-panel-close" id="wishlistCloseBtn">
+          &times;
+        </button>
+        <p class="panel-eyebrow">Saved for later</p>
+        <h2>Your wishlist</h2>
+        <div id="wishlistItems" class="wishlist-items"></div>
+      </div>
+    </div>
+
+    <div id="loginModal" class="login-modal">
+      <div class="login-box">
+        <span class="close-btn" onclick="closeLogin()">&times;</span>
+        <h2 id="authTitle">Welcome Back!</h2>
+        <form id="authForm">
+          <label for="username">Email</label>
+          <input
+            type="email"
+            id="username"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+            minlength="6"
+          />
+
+          <button type="submit" id="authSubmitBtn" class="login-btn">
+            Login
+          </button>
+        </form>
+        <p class="signup-text" id="isSignupToggle">
+          Don't have an account?
+          <a
+            href="#"
+            onclick="
+              toggleAuthMode();
+              return false;
+            "
+            >Sign up</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <h2>OneShop</h2>
+          <p>
+            Flagship-inspired shopping for people who want clearer choices and a
+            smoother path to checkout.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#categoryNav">Categories</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+          <div class="social-icons">
+            <a href="https://www.facebook.com"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                alt="Facebook"
+            /></a>
+            <a href="https://x.com/"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                alt="Twitter"
+            /></a>
+            <a
+              href="https://www.instagram.com/ykrkishan?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw=="
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/733/733558.png"
+                alt="Instagram"
+            /></a>
+            <a href="https://youtube.com/@ykrringtone5131?si=caqNPGbJFrwpX223"
+              ><img
+                src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+                alt="YouTube"
+            /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 OneShop. All Rights Reserved.</p>
+        <p>
+          • Trusted Products • Affiliate Supported • Premium Shopping Experience
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
 </html>

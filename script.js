@@ -4,7 +4,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   onAuthStateChanged,
-  signOut
+  signOut,
 } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
 import {
   getFirestore,
@@ -14,7 +14,7 @@ import {
   doc,
   onSnapshot,
   query,
-  where
+  where,
 } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
 import { productCatalog } from "./products-data.js";
 
@@ -24,7 +24,7 @@ const firebaseConfig = {
   projectId: "oneshop-e2790",
   storageBucket: "oneshop-e2790.firebasestorage.app",
   messagingSenderId: "513123843960",
-  appId: "1:513123843960:web:4a88ab84946c635ba8128d"
+  appId: "1:513123843960:web:4a88ab84946c635ba8128d",
 };
 
 const app = initializeApp(firebaseConfig);
@@ -36,7 +36,7 @@ const state = {
   toastRoot: null,
   cartItems: [],
   cartUnsubscribe: null,
-  checkoutOpen: false
+  checkoutOpen: false,
 };
 
 const currencySymbol = { INR: "₹", USD: "$", EUR: "€", GBP: "£" };
@@ -47,7 +47,10 @@ window.auth = auth;
 window.currentUser = null;
 
 function slugify(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
 function formatPrice(amount, currency = "INR") {
@@ -125,7 +128,9 @@ let isSignupMode = false;
 window.openLogin = function openLogin() {
   if (state.currentUser) {
     signOut(auth)
-      .then(() => notify("Signed out", "You can log back in anytime.", "success"))
+      .then(() =>
+        notify("Signed out", "You can log back in anytime.", "success"),
+      )
       .catch((error) => notify("Sign out failed", error.message, "error"));
     return;
   }
@@ -179,7 +184,11 @@ if (authForm) {
       }
       window.closeLogin();
     } catch (error) {
-      notify(isSignupMode ? "Signup failed" : "Login failed", error.message, "error");
+      notify(
+        isSignupMode ? "Signup failed" : "Login failed",
+        error.message,
+        "error",
+      );
     }
   });
 }
@@ -190,7 +199,7 @@ function renderNavigation() {
   if (!nav || !mobileLinks) return;
 
   const getBrandLabel = (section) => {
-    if (section.id === 'iphone-section') {
+    if (section.id === "iphone-section") {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="18" height="18" fill="currentColor" style="transform: translateY(-1px);"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.3 48.6-.6 86.8-82.6 102.1-125.2-46.7-17-71.1-55.8-61.2-85.3zM250 82C264.4 64.9 274.6 40 271.7 15.6c-20.7 1.2-47.1 14.4-61.8 31.4-12.8 14.7-24 40-20.2 64.1 23 1.8 45.9-12.3 60.3-29.1z"/></svg>`;
     }
     return section.brand;
@@ -198,14 +207,13 @@ function renderNavigation() {
 
   nav.innerHTML = productCatalog
     .map(
-      (section) => `<div class="nav-btn"><a href="#${section.id}">${getBrandLabel(section)}</a></div>`
+      (section) =>
+        `<div class="nav-btn"><a href="#${section.id}">${getBrandLabel(section)}</a></div>`,
     )
     .join("");
 
   mobileLinks.innerHTML = productCatalog
-    .map(
-      (section) => `<a href="#${section.id}">${getBrandLabel(section)}</a>`
-    )
+    .map((section) => `<a href="#${section.id}">${getBrandLabel(section)}</a>`)
     .join("");
 }
 
@@ -255,7 +263,7 @@ function renderCatalog() {
             ${section.products.map((product) => productTemplate(section, product)).join("")}
           </div>
         </section>
-      `
+      `,
     )
     .join("");
 
@@ -271,7 +279,11 @@ function bindProductButtons() {
     button.addEventListener("click", async () => {
       const product = JSON.parse(button.dataset.product.replace(/&#39;/g, "'"));
       if (!state.currentUser) {
-        notify("Login required", "Please sign in before adding items to your cart.", "info");
+        notify(
+          "Login required",
+          "Please sign in before adding items to your cart.",
+          "info",
+        );
         window.openLogin();
         return;
       }
@@ -286,7 +298,7 @@ function bindProductButtons() {
           image: product.image,
           variant: product.variant,
           href: product.href,
-          timestamp: new Date()
+          timestamp: new Date(),
         });
         notify("Added to cart", product.name, "success");
       } catch (error) {
@@ -338,7 +350,10 @@ function updateWishlistUI() {
   const badge = document.getElementById("wishlistCountBadge");
   if (badge) badge.textContent = String(wishlist.length);
   document.querySelectorAll("[data-wishlist-toggle]").forEach((button) => {
-    button.classList.toggle("is-saved", wishlist.some((item) => item.id === button.dataset.productId));
+    button.classList.toggle(
+      "is-saved",
+      wishlist.some((item) => item.id === button.dataset.productId),
+    );
   });
   renderWishlistPanel();
 }
@@ -365,13 +380,15 @@ function renderWishlistPanel() {
           <a class="product-link" href="${item.href}" target="_blank" rel="noreferrer">View</a>
           <button class="secondary-btn" type="button" data-wishlist-remove="${item.id}">Remove</button>
         </div>
-      </article>`
+      </article>`,
     )
     .join("");
 
   container.querySelectorAll("[data-wishlist-remove]").forEach((button) => {
     button.addEventListener("click", () => {
-      const next = getWishlist().filter((item) => item.id !== button.dataset.wishlistRemove);
+      const next = getWishlist().filter(
+        (item) => item.id !== button.dataset.wishlistRemove,
+      );
       setWishlist(next);
       updateWishlistUI();
     });
@@ -389,12 +406,20 @@ function closeWishlistPanel() {
 }
 
 function initWishlistControls() {
-  document.getElementById("wishlistTrigger")?.addEventListener("click", openWishlistPanel);
-  document.getElementById("wishlistQuickAction")?.addEventListener("click", openWishlistPanel);
-  document.getElementById("wishlistCloseBtn")?.addEventListener("click", closeWishlistPanel);
-  document.getElementById("wishlistPanel")?.addEventListener("click", (event) => {
-    if (event.target.id === "wishlistPanel") closeWishlistPanel();
-  });
+  document
+    .getElementById("wishlistTrigger")
+    ?.addEventListener("click", openWishlistPanel);
+  document
+    .getElementById("wishlistQuickAction")
+    ?.addEventListener("click", openWishlistPanel);
+  document
+    .getElementById("wishlistCloseBtn")
+    ?.addEventListener("click", closeWishlistPanel);
+  document
+    .getElementById("wishlistPanel")
+    ?.addEventListener("click", (event) => {
+      if (event.target.id === "wishlistPanel") closeWishlistPanel();
+    });
   updateWishlistUI();
 }
 
@@ -412,15 +437,22 @@ function initSearch() {
       return;
     }
 
-    const matches = products.filter((product) => product.innerText.toLowerCase().includes(filter));
+    const matches = products.filter((product) =>
+      product.innerText.toLowerCase().includes(filter),
+    );
     if (!matches.length) {
       searchResults.innerHTML = `<div class="no-result">No matching products found</div>`;
     } else {
       matches.slice(0, 8).forEach((product) => {
         const result = document.createElement("div");
-        result.textContent = product.querySelector("h3")?.innerText.split("₹")[0].trim() || "Product";
+        result.textContent =
+          product.querySelector("h3")?.innerText.split("₹")[0].trim() ||
+          "Product";
         result.addEventListener("click", () => {
-          const top = product.getBoundingClientRect().top + window.scrollY - getScrollOffset();
+          const top =
+            product.getBoundingClientRect().top +
+            window.scrollY -
+            getScrollOffset();
           window.scrollTo({ top, behavior: "smooth" });
           product.classList.add("highlight");
           setTimeout(() => product.classList.remove("highlight"), 1400);
@@ -453,11 +485,11 @@ function initCardObservers() {
       const centerY = rect.height / 2;
       const rotateX = ((y - centerY) / centerY) * -6;
       const rotateY = ((x - centerX) / centerX) * 6;
-      
+
       card.style.setProperty("--rotate-x", `${rotateX}deg`);
       card.style.setProperty("--rotate-y", `${rotateY}deg`);
     });
-    
+
     card.addEventListener("mouseleave", () => {
       card.style.setProperty("--rotate-x", `0deg`);
       card.style.setProperty("--rotate-y", `0deg`);
@@ -469,12 +501,15 @@ function initCardObservers() {
     return;
   }
 
-  const cardObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      entry.target.classList.toggle("show", entry.isIntersecting);
-      entry.target.classList.toggle("hide", !entry.isIntersecting);
-    });
-  }, { threshold: 0.12 });
+  const cardObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("show", entry.isIntersecting);
+        entry.target.classList.toggle("hide", !entry.isIntersecting);
+      });
+    },
+    { threshold: 0.12 },
+  );
 
   cards.forEach((card) => cardObserver.observe(card));
 }
@@ -486,27 +521,48 @@ function getScrollOffset() {
 }
 
 function initSmoothScrolling() {
-  const links = Array.from(document.querySelectorAll(".navigation-bar a[href^='#'], .mobile-menu-links a[href^='#']"));
-  const sections = Array.from(new Set(links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean)));
+  const links = Array.from(
+    document.querySelectorAll(
+      ".navigation-bar a[href^='#'], .mobile-menu-links a[href^='#']",
+    ),
+  );
+  const sections = Array.from(
+    new Set(
+      links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean),
+    ),
+  );
   links.forEach((link) => {
     link.addEventListener("click", (event) => {
       const target = document.querySelector(link.getAttribute("href"));
       if (!target) return;
       event.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - getScrollOffset();
       window.scrollTo({ top, behavior: "smooth" });
       closeMobileMenu();
     });
   });
 
   if (!("IntersectionObserver" in window) || !sections.length) return;
-  const sectionObserver = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-    document.querySelectorAll(".navigation-bar a[href^='#']").forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
-    });
-  }, { rootMargin: "-30% 0px -45% 0px", threshold: [0.2, 0.5, 0.8] });
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      document
+        .querySelectorAll(".navigation-bar a[href^='#']")
+        .forEach((link) => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${visible.target.id}`,
+          );
+        });
+    },
+    { rootMargin: "-30% 0px -45% 0px", threshold: [0.2, 0.5, 0.8] },
+  );
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
@@ -521,7 +577,9 @@ function applyCurrency(currency) {
 function initCurrency() {
   const dropdown = document.getElementById("currencyDropdown");
   if (!dropdown) return;
-  dropdown.addEventListener("change", (event) => applyCurrency(event.target.value));
+  dropdown.addEventListener("change", (event) =>
+    applyCurrency(event.target.value),
+  );
 
   fetch("https://open.er-api.com/v6/latest/INR")
     .then((response) => response.json())
@@ -531,21 +589,9 @@ function initCurrency() {
         applyCurrency(dropdown.value);
       }
     })
-    .catch(() => notify("Currency API offline", "Showing INR pricing for now.", "info"));
-}
-
-function initLocationBanner() {
-  const banner = document.getElementById("locationBanner");
-  if (!banner) return;
-  fetch("https://ipapi.co/json/")
-    .then((response) => response.json())
-    .then((data) => {
-      if (data?.city && data?.country_name) {
-        banner.innerHTML = `Fast delivery available to <strong>${data.city}, ${data.country_name}</strong>. <span style="margin-left:10px;cursor:pointer;" onclick="document.getElementById('locationBanner').style.display='none'">&times;</span>`;
-        banner.style.display = "block";
-      }
-    })
-    .catch(() => {});
+    .catch(() =>
+      notify("Currency API offline", "Showing INR pricing for now.", "info"),
+    );
 }
 
 function openMobileMenu() {
@@ -566,20 +612,32 @@ function closeMobileMenu() {
   const currencySelector = document.querySelector(".currency-selector");
   const header = document.querySelector("header");
   const searchbar = document.querySelector(".searchbar");
-  if (currencySelector && header && searchbar && !header.contains(currencySelector)) {
+  if (
+    currencySelector &&
+    header &&
+    searchbar &&
+    !header.contains(currencySelector)
+  ) {
     header.insertBefore(currencySelector, searchbar);
-    currencySelector.style.display = window.innerWidth >= 768 ? "block" : "none";
+    currencySelector.style.display =
+      window.innerWidth >= 768 ? "block" : "none";
   }
 }
 
 window.closeMobileMenu = closeMobileMenu;
 
 function initMobileMenu() {
-  document.getElementById("hamburgerMenu")?.addEventListener("click", openMobileMenu);
-  document.getElementById("mobileMenuClose")?.addEventListener("click", closeMobileMenu);
-  document.getElementById("mobileMenuOverlay")?.addEventListener("click", (event) => {
-    if (event.target.id === "mobileMenuOverlay") closeMobileMenu();
-  });
+  document
+    .getElementById("hamburgerMenu")
+    ?.addEventListener("click", openMobileMenu);
+  document
+    .getElementById("mobileMenuClose")
+    ?.addEventListener("click", closeMobileMenu);
+  document
+    .getElementById("mobileMenuOverlay")
+    ?.addEventListener("click", (event) => {
+      if (event.target.id === "mobileMenuOverlay") closeMobileMenu();
+    });
 }
 
 function updateCartBadges(count) {
@@ -597,9 +655,15 @@ function subscribeToCart() {
     return;
   }
 
-  const cartQuery = query(collection(db, "carts"), where("userId", "==", state.currentUser.uid));
+  const cartQuery = query(
+    collection(db, "carts"),
+    where("userId", "==", state.currentUser.uid),
+  );
   state.cartUnsubscribe = onSnapshot(cartQuery, (snapshot) => {
-    state.cartItems = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+    state.cartItems = snapshot.docs.map((item) => ({
+      id: item.id,
+      ...item.data(),
+    }));
     updateCartBadges(state.cartItems.length);
     renderCartPage();
   });
@@ -643,16 +707,26 @@ function renderCartPage() {
         <div class="cart-item-actions">
           <button class="remove-btn" type="button" data-remove-cart="${item.id}">Remove</button>
         </div>
-      </article>`
+      </article>`,
     )
     .join("");
 
-  const total = state.cartItems.reduce((sum, item) => sum + Number(item.price || 0), 0);
-  document.getElementById("itemCount").textContent = String(state.cartItems.length);
+  const total = state.cartItems.reduce(
+    (sum, item) => sum + Number(item.price || 0),
+    0,
+  );
+  document.getElementById("itemCount").textContent = String(
+    state.cartItems.length,
+  );
   document.getElementById("subTotal").textContent = formatPrice(total, "INR");
   document.getElementById("grandTotal").textContent = formatPrice(total, "INR");
-  document.getElementById("checkoutItems").textContent = String(state.cartItems.length);
-  document.getElementById("checkoutTotal").textContent = formatPrice(total, "INR");
+  document.getElementById("checkoutItems").textContent = String(
+    state.cartItems.length,
+  );
+  document.getElementById("checkoutTotal").textContent = formatPrice(
+    total,
+    "INR",
+  );
 
   list.querySelectorAll("[data-remove-cart]").forEach((button) => {
     button.addEventListener("click", async () => {
@@ -661,7 +735,11 @@ function renderCartPage() {
         notify("Removed", "Item removed from cart.", "success");
       } catch (error) {
         console.error(error);
-        notify("Remove failed", "Please try removing that item again.", "error");
+        notify(
+          "Remove failed",
+          "Please try removing that item again.",
+          "error",
+        );
       }
     });
   });
@@ -680,16 +758,28 @@ function closeCheckoutPanel() {
 }
 
 function initCheckoutPanel() {
-  document.getElementById("openCheckoutBtn")?.addEventListener("click", openCheckoutPanel);
-  document.getElementById("checkoutCloseBtn")?.addEventListener("click", closeCheckoutPanel);
-  document.getElementById("checkoutModal")?.addEventListener("click", (event) => {
-    if (event.target.id === "checkoutModal") closeCheckoutPanel();
-  });
-  document.getElementById("checkoutForm")?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    notify("Order request received", "This premium checkout flow is ready for backend integration next.", "success");
-    closeCheckoutPanel();
-  });
+  document
+    .getElementById("openCheckoutBtn")
+    ?.addEventListener("click", openCheckoutPanel);
+  document
+    .getElementById("checkoutCloseBtn")
+    ?.addEventListener("click", closeCheckoutPanel);
+  document
+    .getElementById("checkoutModal")
+    ?.addEventListener("click", (event) => {
+      if (event.target.id === "checkoutModal") closeCheckoutPanel();
+    });
+  document
+    .getElementById("checkoutForm")
+    ?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      notify(
+        "Order request received",
+        "This premium checkout flow is ready for backend integration next.",
+        "success",
+      );
+      closeCheckoutPanel();
+    });
 }
 
 onAuthStateChanged(auth, (user) => {
@@ -697,12 +787,14 @@ onAuthStateChanged(auth, (user) => {
 });
 
 window.addEventListener("load", () => {
-  setTimeout(() => document.getElementById("intro")?.classList.add("hide-intro"), 2200);
+  setTimeout(
+    () => document.getElementById("intro")?.classList.add("hide-intro"),
+    2200,
+  );
 });
 
 renderCatalog();
 initWishlistControls();
-initLocationBanner();
 initCurrency();
 initMobileMenu();
 initCheckoutPanel();

@@ -27,4 +27,3 @@ Then visit `http://localhost:8000`.
 
 - Firebase is already configured in `script.js`.
 - Add-to-cart and login require network access to Firebase.
-- Currency and location banners use public APIs, so those features only appear when the APIs are reachable.
