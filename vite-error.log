@@ -1,0 +1,11 @@
+Error: [31m  Failed to scan for dependencies from entries:
+  C:/Users/anujy/Downloads/project (12/index.html
+
+  [39mspawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:420:11)
+    at Object.spawn (node:child_process:787:9)
+    at ensureServiceIsRunning (C:\Users\anujy\Downloads\project (12\node_modules\esbuild\lib\main.js:1975:29)
+    at Object.context (C:\Users\anujy\Downloads\project (12\node_modules\esbuild\lib\main.js:1874:33)
+    at prepareEsbuildScanner (file:///C:/Users/anujy/Downloads/project%20(12/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49576:24)
+    at async file:///C:/Users/anujy/Downloads/project%20(12/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:50174:26
+^C^C
